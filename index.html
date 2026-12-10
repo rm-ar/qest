@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="description" content="QEst — Generador de QR de presencia para alumnos">
+  <title>QEst</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="QEst">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="app-name">QEst</span>
+    <div class="topbar-actions">
+      <button id="btn-edit" class="icon-btn" type="button" title="Editar mis datos" aria-label="Editar mis datos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+      </button>
+      <button id="btn-update" class="icon-btn" type="button" title="Buscar actualizaciones" aria-label="Buscar actualizaciones">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"></path>
+          <path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Form screen (first time) -->
+  <main id="screen-form" class="screen">
+    <div class="card">
+      <h1>Configurá tus datos</h1>
+      <p>Ingresá tu nombre y DNI para generar tu QR de presencia.</p>
+      <form id="form-user" novalidate>
+        <label>
+          Nombre
+          <input type="text" id="input-name" required maxlength="50" autocomplete="name" placeholder="Ej: Juan Pérez">
+        </label>
+        <label>
+          DNI (solo números)
+          <input type="text" id="input-dni" required pattern="[0-9]{7,8}" inputmode="numeric" autocomplete="off" placeholder="Ej: 12345678">
+        </label>
+        <button type="submit" class="primary-btn">Guardar y generar QR</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- QR screen -->
+  <main id="screen-qr" class="screen hidden">
+    <div class="greeting">
+      <p class="hello">Hola, <strong id="display-name"></strong></p>
+      <p class="dni">DNI: <span id="display-dni"></span></p>
+    </div>
+    <div class="qr-card">
+      <div id="qr-container" aria-label="Código QR de presencia"></div>
+      <p class="qr-hint">Mostrá este QR al docente</p>
+    </div>
+    <div class="refresh-bar" aria-hidden="true">
+      <div class="refresh-bar-fill" id="refresh-fill"></div>
+    </div>
+    <p class="refresh-text" id="refresh-text">Se renueva en 0:60</p>
+    <div id="time-warning" class="time-warning hidden" role="alert"></div>
+  </main>
+
+  <!-- Edit modal -->
+  <div id="modal-edit" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-edit-title">
+    <div class="modal-content">
+      <h2 id="modal-edit-title">Editar mis datos</h2>
+      <form id="form-edit" novalidate>
+        <label>
+          Nombre
+          <input type="text" id="edit-name" required maxlength="50" autocomplete="name">
+        </label>
+        <label>
+          DNI (solo números)
+          <input type="text" id="edit-dni" required pattern="[0-9]{7,8}" inputmode="numeric" autocomplete="off">
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-edit" class="secondary-btn">Cancelar</button>
+          <button type="submit" class="primary-btn">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Update modal -->
+  <div id="modal-update" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-update-title">
+    <div class="modal-content">
+      <h2 id="modal-update-title">Buscar actualizaciones</h2>
+      <p id="update-status">Buscando actualizaciones…</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-close-update" class="primary-btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install banner -->
+  <div id="install-banner" class="install-banner hidden" role="alert">
+    <p id="install-text"></p>
+    <button type="button" id="btn-dismiss-install" class="text-btn">Cerrar</button>
+  </div>
+
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
